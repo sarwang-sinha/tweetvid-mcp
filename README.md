@@ -1,4 +1,4 @@
-t# tweetvid-mcp
+# tweetvid-mcp
 
 Official MCP server for TweetVid. It lets Claude, Cursor, and other MCP clients render tweet or short-form text videos through your TweetVid account.
 
@@ -75,6 +75,26 @@ export TWEETVID_API_BASE=http://127.0.0.1:8000/api/v1/agent
 - `get_video_status`: Poll render status and output URLs.
 - `download_video`: Save a completed MP4 locally.
 - `share_video`: Enable a public share link for a completed video.
+
+## Optional X/Twitter Source Packets
+
+TweetVid MCP renders the text, author, and media context you pass to it. If an
+OpenClaw workflow needs to discover tweets first, keep that step outside
+TweetVid and pass only reviewed inputs into `create_preview` or `create_video`.
+
+For OpenClaw agents, [TweetClaw](https://github.com/Xquik-dev/tweetclaw) can
+supply source packets from search tweets, search tweet replies, scrape tweets,
+user lookup, follower export, media download, monitor snapshots, webhook events,
+or giveaway draws.
+
+```bash
+openclaw plugins install npm:@xquik/tweetclaw
+```
+
+Use those packets to choose `tweet_text`, `tweet_id`, `tweet_author`, template,
+and attached photo values. TweetVid remains render-only. Keep posting, replies,
+direct messages, account actions, API keys, and approvals in the source
+workflow or client.
 
 ## Security
 
